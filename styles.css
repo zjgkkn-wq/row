@@ -1,0 +1,374 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  background-color: #000000;
+  min-height: 100vh;
+  color: #cccccc;
+  line-height: 1.6;
+}
+
+/* === КОНТЕЙНЕРЫ === */
+.game-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ffffff;
+}
+
+.header h1 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+/* === ОСНОВНАЯ ИГРА === */
+.main-game {
+  background-color: #000000;
+  border: 1px solid #ffffff;
+  padding: 30px;
+  margin-bottom: 20px;
+}
+
+.location-info {
+  margin-bottom: 25px;
+}
+
+.location-name {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.location-description {
+  font-size: 14px;
+  color: #dddddd;
+  margin-bottom: 20px;
+  text-indent: 20px;
+}
+
+/* === НПС ДИАЛОГ === */
+.npc-dialogue {
+  background-color: #000000;
+  border: 1px solid #ffffff;
+  padding: 20px;
+  margin: 25px 0;
+}
+
+.npc-name {
+  font-size: 12px;
+  color: #bbbbbb;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.npc-text {
+  font-size: 14px;
+  color: #ffffff;
+  font-style: italic;
+}
+
+/* === ДЕЙСТВИЯ === */
+.actions-container {
+  margin-top: 25px;
+}
+
+.actions-title {
+  font-size: 12px;
+  color: #888888;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.actions-hint {
+  font-size: 12px;
+  color: #808080;
+  margin-left: 10px;
+  font-style: italic;
+}
+
+.action-button {
+  display: block;
+  width: 100%;
+  background: none;
+  border: none;
+  color: #cccccc;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  padding: 12px 20px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.action-button.transition-action {
+  color: #87ceeb;
+}
+
+.action-button.transition-action:hover {
+  background-color: #111111;
+  color: #add8e6;
+}
+
+.action-button.event-action {
+  color: #daa520;
+  padding-left: 20px;
+  position: relative;
+}
+
+.action-button.event-action:hover {
+  background-color: #111111;
+  color: #ffd700;
+}
+
+.action-button.event-action::after {
+  content: "✨";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* === ДНЕВНИК === */
+.debug-button {
+  background: none;
+  border: 1px solid #ffffff;
+  color: #cccccc;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.debug-button:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: #111111;
+}
+
+.journals-container {
+  background-color: #000000;
+  border: 1px solid #ffffff;
+  margin-top: 20px;
+  padding: 20px;
+}
+
+.journals-content {
+  display: flex;
+  gap: 30px;
+}
+
+.journal-section {
+  flex: 1;
+}
+
+.journal-section h3 {
+  font-size: 12px;
+  color: #cccccc;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+.journal-content {
+  max-height: 250px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.journal-summary {
+  margin-bottom: 15px;
+  padding: 15px;
+  background-color: #111111;
+  border: 1px solid #ffffff;
+}
+
+.summary-title {
+  color: #cccccc;
+  font-size: 10px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.summary-text {
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.journal-section-title {
+  color: #cccccc;
+  font-size: 10px;
+  margin: 15px 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+.journal-entry {
+  margin-bottom: 12px;
+  padding: 10px;
+  background-color: #111111;
+  border-left: 2px solid #ffffff;
+}
+
+.journal-day {
+  color: #aaaaaa;
+  font-size: 10px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.journal-text {
+  color: #dddddd;
+  font-size: 12px;
+}
+
+.journal-empty {
+  color: #888888;
+  font-style: italic;
+  text-align: center;
+  padding: 30px;
+  font-size: 12px;
+}
+
+/* === СОСТОЯНИЯ === */
+.loading {
+  text-align: center;
+  color: #cccccc;
+  font-style: italic;
+  font-size: 13px;
+  padding: 30px;
+  background-color: #111111;
+  border: 1px solid #ffffff;
+  margin-top: 15px;
+}
+
+.error {
+  text-align: center;
+  color: #ff6666;
+  font-size: 13px;
+  padding: 20px;
+  background-color: #111111;
+  border: 1px solid #ff6666;
+  margin-top: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* === ЭКРАН ЗАГРУЗКИ === */
+.game-loader {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000000;
+}
+
+.loader-content {
+  text-align: center;
+  max-width: 500px;
+  padding: 40px;
+  background-color: #000000;
+  border: 1px solid #ffffff;
+}
+
+.loader-content h1 {
+  font-size: 28px;
+  color: #ffffff;
+  margin-bottom: 30px;
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.loader-section h2 {
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.loader-section p {
+  color: #cccccc;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+#world-file-input {
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #000000;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  width: 100%;
+}
+
+#world-file-input::file-selector-button {
+  background-color: #000000;
+  border: 1px solid #ffffff;
+  color: #ffffff;
+  padding: 8px 12px;
+  margin-right: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+#world-file-input::file-selector-button:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+  .game-container {
+    padding: 15px;
+  }
+
+  .main-game {
+    padding: 20px;
+  }
+
+  .journals-content {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .journal-content {
+    max-height: 180px;
+  }
+}

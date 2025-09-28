@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ripples of Words - PoC</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Экран загрузки игры -->
+    <div class="game-loader" id="game-loader">
+      <div class="loader-content">
+        <h1>Ripples of Words</h1>
+        <div class="loader-section">
+          <h2>Загрузка игрового мира</h2>
+          <p>Выберите DOT файл с игровым миром для начала игры:</p>
+          <input type="file" id="world-file-input" accept=".dot" />
+        </div>
+        <div class="loader-status hidden" id="loader-status">
+          <p>Загрузка мира...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-container hidden" id="game-container">
+      <div class="header">
+        <h1>Ripples of Words</h1>
+        <button id="toggle-journals" class="debug-button">Журналы</button>
+      </div>
+
+      <div class="main-game">
+        <div class="location-info">
+          <div class="location-name" id="location-name"></div>
+          <div class="location-description" id="location-description"></div>
+        </div>
+
+        <div class="npc-dialogue hidden" id="npc-dialogue">
+          <div class="npc-name" id="npc-name"></div>
+          <div class="npc-text" id="npc-text"></div>
+        </div>
+
+        <div class="actions-container">
+          <div class="actions-title">Доступные действия:</div>
+        </div>
+      </div>
+
+      <div class="journals-container hidden" id="journals-container">
+        <div class="journals-content">
+          <div class="journal-section">
+            <h3>Дневник</h3>
+            <div class="journal-content" id="global-journal-content">
+              <div class="journal-empty">Записей нет</div>
+            </div>
+          </div>
+          <div class="journal-section">
+            <h3>История: (текущая вершина)</h3>
+            <div class="journal-content" id="local-journal-content">
+              <div class="journal-empty">Записей нет</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
